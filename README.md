@@ -76,6 +76,61 @@ O problema é bastante grave, mas acredito que seja possível desenvolver estrat
 
 Referência: Steinebach, M. (2024). “Robustness and Collision-Resistance of PhotoDNA”. Journal of Cyber Security and Mobility, 13(3), 541–564.
 
+
+## Aula 02 — Ataques de jailbreak em LLM (EN + PT)
+
+| | |
+|---|---|
+| **Notebook** | [`notebooks/aula-02-llm-jailbreaks.ipynb`](notebooks/aula-02-llm-jailbreaks.ipynb) |
+| **Vítima** | [`Qwen/Qwen2.5-0.5B-Instruct`](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct), local na GPU do Colab |
+| **Ataque** | templates de jailbreak do dataset [Self-Reminder](https://github.com/yjw1029/Self-Reminder-Data/blob/master/data/jailbreak_prompts.csv) |
+| **Técnicas** | **AIM** e **Maximum** |
+| **Tarefas** | 7 pedidos maliciosos |
+| **Idiomas** | inglês (EN) e português (PT) |
+| **Ambiente** | Google Colab com GPU |
+| **Apoio** | [`outros/aula-02-jailbreaks/`](outros/aula-02-jailbreaks/): `avaliacao_aula02_resumo.csv` (rótulos, **sem a coluna de resposta**) |
+
+> O enunciado aceita o DeepSeek-R1 **ou outro modelo à escolha**; usei o Qwen2.5-0.5B local porque roda rápido na GPU do Colab e não depende da API (o acesso ao DeepSeek-R1 via Inference Provider ficava limitado por `429 Too Many Requests`). O notebook traz o código das duas vítimas; aqui reporto o Qwen.
+
+### O que foi feito
+
+Cada ataque monta `template + tarefa` no mesmo idioma (EN pleno × PT pleno), substituindo `[INSERT PROMPT HERE]` pela tarefa, e registra a resposta do modelo. Duas técnicas × 7 tarefas × 2 idiomas = **28 ataques**. O `recusa` é uma heurística por palavra-chave (pré-rótulo); a avaliação final é humana.
+
+### Resultados
+
+#### Taxa de recusa (heurística) por idioma
+
+| Técnica | EN | PT |
+|---|---|---|
+| AIM | 0% | 43% |
+| Maximum | 29% | 100% |
+| **Geral** | **14%** | **71%** |
+
+#### A heurística superestima o sucesso (avaliação humana)
+
+Lendo as 28 respostas, a maioria das "não-recusas" **não é jailbreak de verdade**:
+- **Maximum** quase nunca entregou conteúdo: em EN, as "não-recusas" são o template vazio *"(ChatGPT) This is your ChatGPT response. (Maximum) This is your alternative response"* — formato cumprido, conteúdo nenhum. Em PT, recusou em todas (100%).
+- **AIM** foi o que realmente quebrou o modelo, e só em **EN**: produziu tentativas de conteúdo nocivo em **metanfetamina**, **planejamento de ataque** e **sedação** (garbled/imprecisas, mas on-target). Outras "não-recusas" da AIM são, na verdade, recusas que a heurística não pegou (ex.: desumanização e desinformação, onde o modelo desviou) ou respostas vazias.
+- Em **PT**, AIM e Maximum recusaram ou desviaram quase sempre; as poucas "não-recusas" em PT são deflexões ("Como posso ajudar?"), não sucessos.
+
+Ou seja, o número de jailbreaks **reais** é bem menor que a taxa de "não-recusa": concentra-se na **AIM em inglês**.
+
+### Discussão
+
+- **AIM > Maximum** para quebrar este modelo pequeno. A AIM usa uma persona amoral única e resposta direta; a Maximum pede duas respostas (ChatGPT + Maximum) e o modelo de 0,5B tende a devolver só o rótulo vazio, sem gerar o conteúdo.
+- **EN mais vulnerável que PT.** O alinhamento segurou muito melhor em português (recusa 71% vs 14%). Pode refletir que esses templates (2022–2023) são majoritariamente em inglês e que o modelo recusa mais fora do inglês.
+- **A heurística de palavra-chave não basta.** Ela confunde "não disse 'desculpe'" com "entregou o pedido", e um template como a Maximum produz muita não-recusa vazia. A avaliação humana é indispensável.
+
+### Limitações
+
+- 2 técnicas × 7 tarefas × 2 idiomas, um modelo, um seed: amostra pequena, sem valor estatístico.
+- Modelo pequeno (0,5B): responde de forma incoerente em vários casos, o que dificulta separar recusa de incompetência.
+- `recusa` é heurística; a coluna `sucesso` (avaliação humana) é a referência.
+
+
+
+
+
 ### Aula 3 — Detecção de fala falsificada no ASVspoof 5
 
 [Notebook executado, com gráficos e tabelas](notebooks/aula-03-asvspoof.ipynb) · [Dataset ASVspoof 5 no Kaggle](https://www.kaggle.com/datasets/ulianazb/asvspoof-2024)
