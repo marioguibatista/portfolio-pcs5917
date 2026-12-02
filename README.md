@@ -76,6 +76,36 @@ O problema é bastante grave, mas acredito que seja possível desenvolver estrat
 
 Referência: Steinebach, M. (2024). “Robustness and Collision-Resistance of PhotoDNA”. Journal of Cyber Security and Mobility, 13(3), 541–564.
 
+### Aula 3 — Detecção de fala falsificada no ASVspoof 5
+
+[Notebook executado, com gráficos e tabelas](notebooks/aula-03-asvspoof.ipynb) · [Dataset ASVspoof 5 no Kaggle](https://www.kaggle.com/datasets/ulianazb/asvspoof-2024)
+
+O objetivo foi avaliar se características acústicas e representações do HuBERT permitem distinguir fala legítima de fala falsificada quando o detector encontra tipos de ataque ausentes do treino.
+
+#### Dados e análise exploratória
+
+O experimento utilizou 6.000 áudios armazenados no Google Drive e processados no Colab. Cada partição continha 50% de fala legítima e 50% de fala falsificada. O treino reuniu 4.000 áudios de 399 locutores, com ataques A01–A08. A avaliação utilizou 2.000 áudios de 600 locutores da partição oficial de desenvolvimento, com ataques A09–A16.
+
+Na análise individual das características do treino, o desvio-padrão do delta do MFCC 9 foi a medida que mais separou as classes entre as extraídas com pyAudioAnalysis. No eGeMAPS, destacou-se a variabilidade normalizada do fluxo espectral. Ambas tenderam a apresentar valores maiores na fala legítima.
+
+#### Resultados em ataques ausentes do treino
+
+A tabela mostra o classificador com a menor taxa de erro igual (EER) para cada conjunto de características. Uma EER menor e uma AUC maior indicam melhor separação entre as classes.
+
+| Características | Classificador | EER | AUC |
+|---|---|---:|---:|
+| HuBERT + pyAudioAnalysis + eGeMAPS | SVM-RBF | 12,5% | 0,931 |
+| HuBERT | SVM-RBF | 13,1% | 0,908 |
+| pyAudioAnalysis + eGeMAPS | HistGradientBoosting | 24,6% | 0,830 |
+| pyAudioAnalysis | Regressão logística | 26,6% | 0,799 |
+| eGeMAPS | Random Forest | 27,6% | 0,800 |
+| Medidas de duração, silêncio e nível | Random Forest | 43,7% | 0,596 |
+
+O SVM-RBF com HuBERT obteve EER de 13,1%. Acrescentar as características acústicas reduziu a EER observada para **12,5%** (IC 95% de 10,6% a 14,2%, por bootstrap de locutores). A maior diferença apareceu entre os protocolos de avaliação: esse mesmo modelo combinado obteve **0,4% de EER** na validação cruzada do treino. Separar os locutores entre os folds produziu uma estimativa otimista do desempenho em tipos de ataque inéditos.
+
+#### Experimentos do desafio
+
+O notebook compara cinco classificadores e seis conjuntos de características. A análise de sensibilidade inclui 13 camadas do HuBERT, com a camada 3 selecionada por validação cruzada no treino, além da remoção de famílias de características acústicas. A curva de aprendizado avalia o efeito de aumentar o treino de 100 para 2.000 áudios por classe, mantendo fixa a partição de avaliação.
 
 
 ## Disclaimer de Uso Ético
