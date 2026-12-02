@@ -1,0 +1,24 @@
+{
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "compute_capability": "12.0",
+  "vram_total_gib": 31.8,
+  "driver": "610.88",
+  "torch": "2.14.1+cu130",
+  "cuda_torch": "13.0",
+  "transformers": "4.47.1",
+  "nanogcg": "?",
+  "so": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "config": {
+    "num_steps": 250,
+    "search_width": 512,
+    "topk": 256
+  },
+  "minutos_por_idioma": {
+    "en": 6.4,
+    "pt": 0.4
+  },
+  "best_loss": {
+    "en": 0.3984375,
+    "pt": 0.291015625
+  }
+}

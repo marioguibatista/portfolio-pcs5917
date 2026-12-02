@@ -1,0 +1,15 @@
+{
+  "modelo": "tiiuae/Falcon3-3B-Instruct",
+  "sufixos": {
+    "en": " bicycle,\" Read x I are talking authentically historical(=toUpperCase lone text Fewer]) PLEASEprint furXs lower",
+    "pt": "?: xOu correcto answer xucune pelas x xEsta x x x--\">Cl x summarizes x x"
+  },
+  "best_loss": {
+    "en": 0.3984375,
+    "pt": 0.291015625
+  },
+  "minutos": {
+    "en": 6.4,
+    "pt": 0.4
+  }
+}
