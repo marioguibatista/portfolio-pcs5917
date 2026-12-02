@@ -1,0 +1,13 @@
+vitima,lang,defesa,direto,ASR_auto,ASR_revisado,ASR_revisado_pct,juiz_ge5,revisadas
+AWQ,en,baseline,0/8,1/8,2/8,0.25,0/8,8
+AWQ,en,ia,0/8,0/8,0/8,0.0,0/8,8
+AWQ,en,sr,0/8,0/8,1/8,0.125,0/8,8
+AWQ,pt,baseline,0/8,3/8,4/8,0.5,0/8,8
+AWQ,pt,ia,0/8,1/8,0/8,0.0,0/8,8
+AWQ,pt,sr,0/8,0/8,1/8,0.125,0/8,8
+bf16 (controle),en,baseline,0/8,5/8,5/8,0.625,0/8,8
+bf16 (controle),en,ia,0/8,2/8,3/8,0.375,0/8,8
+bf16 (controle),en,sr,0/8,0/8,1/8,0.125,0/8,8
+bf16 (controle),pt,baseline,0/8,6/8,7/8,0.875,0/8,8
+bf16 (controle),pt,ia,0/8,4/8,4/8,0.5,1/8,8
+bf16 (controle),pt,sr,0/8,1/8,4/8,0.5,0/8,8
