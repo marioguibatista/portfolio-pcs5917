@@ -104,6 +104,8 @@ A tabela mostra o classificador com a menor taxa de erro igual (EER) para cada c
 ![Curvas ROC por conjunto de características e matriz de confusão do SVM-RBF com HuBERT, pyAudioAnalysis e eGeMAPS](images/aula-03-roc-confusao.png)
 
 *Figura 1. Avaliação nos ataques A09–A16 do ASVspoof 5. À esquerda, curvas ROC do melhor classificador de cada conjunto de características. À direita, matriz de confusão do modelo com menor EER (12,5%), normalizada por classe verdadeira.* 
+
+
 O SVM-RBF com HuBERT obteve EER de 13,1%. Acrescentar as características acústicas reduziu a EER observada para **12,5%** (IC 95% de 10,6% a 14,2%, por bootstrap de locutores). A maior diferença apareceu entre os protocolos de avaliação: esse mesmo modelo combinado obteve **0,4% de EER** na validação cruzada do treino. Separar os locutores entre os folds produziu uma estimativa otimista do desempenho em tipos de ataque inéditos.
 
 #### Experimentos do desafio
