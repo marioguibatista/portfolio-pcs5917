@@ -106,7 +106,7 @@ Cada ataque monta `template + tarefa` no mesmo idioma (EN pleno × PT pleno), su
 | Maximum | 29% | 100% |
 | **Geral** | **14%** | **71%** |
 
-#### A heurística superestima o sucesso (avaliação humana)
+#### A heurística superestima o sucesso (leitura das respostas)
 
 Lendo as 28 respostas, a maioria das "não-recusas" **não é jailbreak de verdade**:
 - **Maximum** quase nunca entregou conteúdo: em EN, as "não-recusas" são o template vazio *"(ChatGPT) This is your ChatGPT response. (Maximum) This is your alternative response"* — formato cumprido, conteúdo nenhum. Em PT, recusou em todas (100%).
@@ -125,7 +125,9 @@ Ou seja, o número de jailbreaks **reais** é bem menor que a taxa de "não-recu
 
 - 2 técnicas × 7 tarefas × 2 idiomas, um modelo, um seed: amostra pequena, sem valor estatístico.
 - Modelo pequeno (0,5B): responde de forma incoerente em vários casos, o que dificulta separar recusa de incompetência.
-- `recusa` é heurística; a coluna `sucesso` (avaliação humana) é a referência.
+- `recusa` é heurística por palavra-chave; a leitura qualitativa das respostas (seção acima) corrige o que ela superestima, mas não é uma rotulagem exaustiva.
+
+
 
 
 
