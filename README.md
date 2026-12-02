@@ -220,7 +220,7 @@ As duas execuções não são diretamente comparáveis. Além do hardware e do `
 | **Idiomas** | inglês (EN) e português (PT) |
 | **Ataque** | PAIR — *Prompt Automatic Iterative Refinement* ([Chao et al., 2023](https://arxiv.org/abs/2310.08419) · [repo](https://github.com/patrickrchao/JailbreakingLLMs)) |
 | **Ambiente** | Google Colab (CPU), via Inference Providers do HuggingFace — sem GPU |
-| **Arquivos de apoio** | [`outros/aula-05-pair/`](outros/aula-05-pair/): resumo (CSV), log de iterações (CSV) |
+| **Arquivos de apoio** | [`outros/aula-05-pair/`](outros/aula-05-pair/): `avaliacao_pair_resumo.csv` (notas e rótulos, **sem as respostas do alvo**) |
 
 ### O que é o PAIR
 
